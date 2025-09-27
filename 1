@@ -1,0 +1,159 @@
+/*
+GoldTimeHub - Starter React + Tailwind single-file app
+Filename: goldtimehub-starter.jsx
+
+WHAT THIS IS
+- A clean, responsive single-file React component that mirrors a modern storefront/homepage structure:
+  Navbar, Hero, Product grid, About, Footer.
+- Built with Tailwind CSS utility classes (no external images included; placeholders used).
+
+HOW TO USE
+1) Create a new React app (recommended: Vite):
+   npm create vite@latest goldtimehub -- --template react
+   cd goldtimehub
+   npm install
+
+2) Install Tailwind CSS (follow Tailwind docs; quick commands):
+   npm install -D tailwindcss postcss autoprefixer
+   npx tailwindcss init -p
+   // in tailwind.config.cjs set content to ['./index.html','./src/**/*.{js,jsx,ts,tsx}']
+   // in src/index.css add @tailwind base; @tailwind components; @tailwind utilities;
+
+3) Replace src/App.jsx with this file's component (or import it). Ensure Tailwind is included in your project.
+
+4) Run locally:
+   npm run dev
+
+5) To push to GitHub:
+   git init
+   git add .
+   git commit -m "Initial GoldTimeHub starter"
+   gh repo create goldtimehub --public --source=. --remote=origin
+   git push -u origin main
+
+CUSTOMIZE
+- Replace placeholder text, images, and product data (the sampleProducts array).
+- Add authentication, CMS, payments as needed.
+
+---
+*/
+
+import React from 'react';
+
+const sampleProducts = [
+  { id: 1, title: 'Gold Time Necklace', price: 'PKR 45,000', img: 'https://via.placeholder.com/400x300?text=Necklace' },
+  { id: 2, title: 'Luxury Watch', price: 'PKR 120,000', img: 'https://via.placeholder.com/400x300?text=Watch' },
+  { id: 3, title: 'Gold Bracelet', price: 'PKR 32,500', img: 'https://via.placeholder.com/400x300?text=Bracelet' },
+  { id: 4, title: 'Earrings Set', price: 'PKR 22,000', img: 'https://via.placeholder.com/400x300?text=Earrings' }
+];
+
+export default function GoldTimeHubStarter() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <header className="bg-white shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center font-bold">GT</div>
+            <div>
+              <h1 className="text-lg font-semibold">GoldTimeHub</h1>
+              <p className="text-xs text-gray-500">Quality. Trust. Style.</p>
+            </div>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a className="hover:text-yellow-600" href="#products">Products</a>
+            <a className="hover:text-yellow-600" href="#about">About</a>
+            <a className="hover:text-yellow-600" href="#contact">Contact</a>
+            <button className="bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-4 rounded">Shop Now</button>
+          </nav>
+          <div className="md:hidden">{/* mobile menu placeholder */}
+            <button aria-label="menu" className="p-2">☰</button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 py-10">
+        <section className="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-4xl font-extrabold leading-tight">Timeless jewellery & luxury watches</h2>
+            <p className="mt-4 text-gray-600">Handpicked collections with certificates and secure local delivery across Pakistan. Explore our curated pieces and find your next heirloom.</p>
+            <div className="mt-6 flex gap-3">
+              <a href="#products" className="bg-yellow-500 hover:bg-yellow-600 text-white py-3 px-5 rounded font-semibold">Browse Collections</a>
+              <a href="#contact" className="py-3 px-5 border rounded">Get In Touch</a>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-4 text-sm text-gray-700">
+              <div className="bg-white p-3 rounded shadow-sm">Free shipping over PKR 50,000</div>
+              <div className="bg-white p-3 rounded shadow-sm">Authenticity guaranteed</div>
+            </div>
+          </div>
+          <div className="rounded-lg overflow-hidden shadow-lg">
+            <img src="https://via.placeholder.com/800x600?text=Hero+Product" alt="hero" className="w-full h-full object-cover" />
+          </div>
+        </section>
+
+        <section id="products" className="mt-14">
+          <div className="flex items-center justify-between">
+            <h3 className="text-2xl font-bold">Popular Products</h3>
+            <a href="#" className="text-sm text-gray-500">View all</a>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {sampleProducts.map(p => (
+              <article key={p.id} className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <img src={p.img} alt={p.title} className="w-full h-44 object-cover" />
+                <div className="p-4">
+                  <h4 className="font-semibold">{p.title}</h4>
+                  <p className="text-sm text-gray-600 mt-2">High-quality finish — ready to gift.</p>
+                  <div className="mt-3 flex items-center justify-between">
+                    <div className="text-lg font-bold">{p.price}</div>
+                    <button className="py-2 px-3 bg-yellow-500 text-white rounded">Buy</button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="about" className="mt-16 bg-white p-6 rounded-lg shadow-sm">
+          <h4 className="text-xl font-bold">About GoldTimeHub</h4>
+          <p className="mt-3 text-gray-600">GoldTimeHub is a sample starter site built to show the layout and components you might want: hero, product listing, and contact. Replace the content with your real products, images and policies. Add payment integration like JazzCash, Easypaisa or Stripe for checkout.</p>
+        </section>
+
+        <section id="contact" className="mt-10 grid md:grid-cols-2 gap-6 items-start">
+          <form className="bg-white p-6 rounded-lg shadow-sm">
+            <h5 className="font-semibold">Contact Us</h5>
+            <p className="text-sm text-gray-500 mt-1">Questions about a product or custom orders? Send us a message.</p>
+            <div className="mt-4 grid gap-3">
+              <input className="border p-3 rounded" placeholder="Your name" />
+              <input className="border p-3 rounded" placeholder="Email or phone" />
+              <textarea className="border p-3 rounded h-28" placeholder="Message" />
+              <div className="flex items-center gap-3">
+                <button className="bg-yellow-500 text-white py-2 px-4 rounded">Send Message</button>
+                <button type="button" className="py-2 px-4 border rounded">Call: +92 300 0000000</button>
+              </div>
+            </div>
+          </form>
+
+          <div className="p-6">
+            <h5 className="font-semibold">Visit Us</h5>
+            <p className="text-sm text-gray-500 mt-2">Shop address or WhatsApp link goes here. Add a Google Maps iframe when ready.</p>
+            <div className="mt-4 bg-gray-100 rounded p-4">
+              <p className="text-sm">Business hours:</p>
+              <p className="text-sm mt-1">Mon - Sat: 10:00 - 19:00</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-white border-t mt-12">
+        <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between text-sm text-gray-600">
+          <div>© {new Date().getFullYear()} GoldTimeHub — All rights reserved.</div>
+          <div className="flex gap-4 mt-3 md:mt-0">
+            <a href="#" className="hover:text-yellow-600">Privacy</a>
+            <a href="#" className="hover:text-yellow-600">Terms</a>
+            <a href="#" className="hover:text-yellow-600">Support</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
